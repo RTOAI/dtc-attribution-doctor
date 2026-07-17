@@ -1,6 +1,22 @@
 ---
 name: dtc-attribution-doctor
-description: DTC Attribution Doctor self-service analysis Prof.Skill — built on Convbox first-party attribution data, it delivers diagnostics and reports for DTC storefronts across growth, paid media, creative, conversion, retention, attribution, profit, and related themes.
+description: >
+  Diagnose ROAS declines and attribution gaps for Shopify and Shopline DTC
+  storefronts. Uses Convbox first-party attribution data to compare true ROAS
+  with platform-reported ROAS across Meta (Facebook/Instagram), Google Ads,
+  Bing Ads, and TikTok, and to track Klaviyo email/SMS attribution. Use for:
+  'why did my ROAS drop', 'Meta ROAS decline', 'Facebook ads not converting',
+  'Google Ads attribution', 'Bing Ads performance', 'Klaviyo email attribution',
+  'attribution discrepancy', 'true ROAS vs ad ROAS', 'marketing budget
+  optimization', 'ad spend diagnosis', 'growth health check',
+  'creative performance diagnosis', 'retention analysis', or 'profit per
+  channel'.
+  Covers 10 analysis suites: growth command center, performance marketing
+  copilot, creative intelligence, conversion diagnostics, retention and
+  lifecycle, campaign review, attribution and budget allocation, profit
+  protection, market expansion, and data quality governance. 中文搜索:
+  DTC归因分析、ROAS下滑诊断、广告归因差异、电商营销分析、Meta/Google Ads/Bing
+  Ads效果诊断、Klaviyo邮件归因追踪。
 metadata:
   openclaw:
     emoji: "📊"

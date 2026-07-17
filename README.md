@@ -6,6 +6,15 @@ Maintained by [RTOAI](https://www.rto.ai/).
 
 [简体中文](README.zh-CN.md)
 
+[![GitHub stars](https://img.shields.io/github/stars/RTOAI/dtc-attribution-doctor?style=social)](https://github.com/RTOAI/dtc-attribution-doctor/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/RTOAI/dtc-attribution-doctor?style=social)](https://github.com/RTOAI/dtc-attribution-doctor/fork)
+
+If this skill is useful,
+[star the repository](https://github.com/RTOAI/dtc-attribution-doctor/stargazers)
+to support the project and make it easier to find, or
+[fork it](https://github.com/RTOAI/dtc-attribution-doctor/fork) to adapt the
+diagnostic workflows.
+
 DTC Attribution Doctor is a lightweight, open Agent Skill for DTC ecommerce
 marketing diagnosis. It turns natural-language questions into focused
 analysis using Convbox first-party attribution data, then returns quantified

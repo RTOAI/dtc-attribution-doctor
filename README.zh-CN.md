@@ -6,6 +6,14 @@
 
 [English](README.md)
 
+[![GitHub Stars](https://img.shields.io/github/stars/RTOAI/dtc-attribution-doctor?style=social)](https://github.com/RTOAI/dtc-attribution-doctor/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/RTOAI/dtc-attribution-doctor?style=social)](https://github.com/RTOAI/dtc-attribution-doctor/fork)
+
+如果这个 Skill 对你有帮助，请为
+[仓库加 Star](https://github.com/RTOAI/dtc-attribution-doctor/stargazers)
+以支持项目并帮助更多人发现它，或 [Fork](https://github.com/RTOAI/dtc-attribution-doctor/fork)
+后调整为自己的诊断流程。
+
 DTC Attribution Doctor 是一套轻量、开放的 DTC 电商营销诊断 Agent Skill。它把自然语言
 业务问题路由到对应分析方案，基于 Convbox 第一方归因数据输出量化诊断、优先处理
 建议，以及日报、周报或自定义周期报告。

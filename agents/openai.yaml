@@ -1,0 +1,4 @@
+interface:
+  display_name: "DTC Attribution Doctor"
+  short_description: "DTC ecommerce diagnostics with first-party attribution"
+  default_prompt: "Use $dtc-attribution-doctor to diagnose why my paid media ROAS changed last week."

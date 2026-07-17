@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DTC Attribution Doctor - Your Marketing Doctor | Setup Guide</title>
+  <meta name="description" content="Install DTC Attribution Doctor in one conversation, connect first-party attribution data, and start evidence-backed ecommerce diagnosis with your AI agent.">
+  <meta name="theme-color" content="#1266ff">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #1266ff;
+      --brand-hover: #1d5bf0;
+      --blue: #2970ff;
+      --ink: #0a2b6b;
+      --muted: #666e82;
+      --surface: #ffffff;
+      --surface-soft: #eef3fb;
+      --surface-brand: #e8f0fe;
+      --border: #dde3ec;
+      --border-strong: #bfd0ef;
+      --success: #16a34a;
+      --success-bg: #e7f6ed;
+      --warning: #9a5b00;
+      --warning-bg: #fff7e5;
+      --dark: #0a2b6b;
+      --radius: 8px;
+      --shadow: 0 18px 48px rgba(10, 43, 107, 0.12);
+      --container: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html[lang="en"] .lang-zh,
+    html[lang="zh-CN"] .lang-en { display: none !important; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--surface);
+      font-family: Quicksand, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    code { overflow-wrap: anywhere; }
+
+    .container {
+      width: min(calc(100% - 40px), var(--container));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: #fff;
+      background: var(--dark);
+      border-radius: 4px;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .brand img { width: 92px; height: auto; display: block; }
+    .brand-product { padding-left: 14px; border-left: 1px solid var(--border); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links > a:not(.button) {
+      color: #1d2129;
+      text-decoration: none;
+      font-size: 0.91rem;
+      font-weight: 600;
+    }
+    .nav-links > a:not(.button):hover { color: var(--brand); }
+
+    .language-switch {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface-soft);
+    }
+    .language-button {
+      min-width: 42px;
+      padding: 5px 9px;
+      border: 0;
+      border-radius: 4px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .language-button[aria-pressed="true"] {
+      color: #fff;
+      background: var(--ink);
+    }
+
+    .menu-button {
+      display: none;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .button-primary { color: #fff; background: var(--brand); }
+    .button-primary:hover { background: var(--brand-hover); }
+    .button-secondary { color: var(--ink); background: #fff; border-color: var(--border-strong); }
+    .button-secondary:hover { border-color: var(--brand); color: var(--brand); }
+
+    .hero {
+      padding: 88px 0 72px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(460px, 1.1fr);
+      align-items: center;
+      gap: 64px;
+    }
+    .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--brand);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.45rem, 5vw, 4.7rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+    .hero-copy > p:not(.eyebrow) { max-width: 670px; margin: 24px 0 0; color: var(--muted); font-size: 1.06rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .agent-prompt {
+      overflow: hidden;
+      border: 1px solid #273266;
+      border-radius: var(--radius);
+      color: #edf0ff;
+      background: var(--dark);
+      box-shadow: var(--shadow);
+    }
+    .prompt-bar, .code-block-header {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 12px 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #bfd0ef;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .agent-prompt pre, .code-block pre {
+      max-width: 100%;
+      margin: 0;
+      padding: 24px;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 0.89rem;
+      line-height: 1.7;
+    }
+    .copy-button {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 4px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: none;
+    }
+    .copy-button:hover { background: rgba(255, 255, 255, 0.15); }
+
+    .compatibility { padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .compatibility-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .compatibility-label { margin-right: 8px; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+    .platform-chip { padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; font-size: 0.78rem; font-weight: 700; }
+
+    .section { padding: 88px 0; }
+    .section-soft { background: var(--surface-soft); }
+    .section-brand { background: var(--surface-brand); }
+    .section-dark { color: #fff; background: var(--dark); }
+    .section-heading { max-width: 760px; margin-bottom: 42px; }
+    .section-heading h2, .boundary-copy h2, .cta h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    .section-heading > p:not(.eyebrow), .boundary-copy > p:not(.eyebrow) { margin: 16px 0 0; color: var(--muted); }
+    .section-dark .boundary-copy > p:not(.eyebrow) { color: #bfd0ef; }
+
+    .value-grid, .steps, .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    .value-item, .step, .prompt-item { min-width: 0; padding: 30px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #fff; }
+    .value-number, .step-number, .tag { color: var(--brand); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+    .value-item h3, .step h3 { margin: 12px 0 8px; font-size: 1.06rem; }
+    .value-item p, .step p, .prompt-item p { margin: 0; color: var(--muted); font-size: 0.91rem; }
+
+    .install-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .tab-list { display: grid; gap: 6px; }
+    .tab-button {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .tab-button:hover { background: var(--surface-soft); }
+    .tab-button[aria-selected="true"] { color: var(--brand); background: var(--surface-brand); border-color: var(--border-strong); }
+    .tab-panel { padding: 30px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+    .tab-panel[hidden] { display: none; }
+    .tab-panel h3 { margin: 0 0 8px; font-size: 1.45rem; }
+    .tab-panel > p { margin: 0 0 22px; color: var(--muted); }
+
+    .code-block { overflow: hidden; margin: 18px 0; border: 1px solid #273266; border-radius: 6px; color: #f3f6ff; background: var(--dark); }
+    .code-block pre { padding: 20px; }
+    .instruction-list { margin: 22px 0; padding-left: 24px; }
+    .instruction-list li { margin: 9px 0; padding-left: 4px; }
+    .path-note, .notice {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 4px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: 0.86rem;
+    }
+    .notice-success { border-color: #b9e7d5; border-left-color: var(--success); background: var(--success-bg); color: #155f49; }
+    .notice-warning { border-color: #f2d595; border-left-color: var(--warning); background: var(--warning-bg); color: #744800; }
+
+    .config-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+    .config-card { padding: 26px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: #fff; }
+    .config-card h3 { margin: 0 0 8px; }
+    .config-card p { margin: 0 0 16px; color: var(--muted); }
+    .config-card .code-block { margin-bottom: 0; }
+
+    .verification-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr); gap: 28px; align-items: start; }
+    .check-list { margin: 0; padding: 0; list-style: none; }
+    .check-list li { position: relative; margin: 12px 0; padding-left: 25px; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 800; }
+
+    .prompt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prompt-item p { margin-top: 10px; color: var(--ink); font-size: 0.96rem; }
+
+    .boundary-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+    .boundary-flow { border-top: 1px solid rgba(255, 255, 255, 0.2); }
+    .flow-node, .flow-arrow { padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+    .flow-node { font-weight: 700; }
+    .flow-arrow { color: #bfd0ef; font-size: 0.82rem; }
+
+    .faq { border-top: 1px solid var(--border); }
+    details { border-bottom: 1px solid var(--border); }
+    summary { padding: 20px 4px; cursor: pointer; font-weight: 700; }
+    details p { max-width: 900px; margin: 0; padding: 0 4px 22px; color: var(--muted); }
+
+    .cta { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .cta h2 { max-width: 720px; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: 0 0 auto; }
+
+    .footer { padding: 28px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-inner p { margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--brand); }
+
+    :focus-visible { outline: 3px solid rgba(18, 102, 255, 0.35); outline-offset: 2px; }
+
+    @media (max-width: 980px) {
+      .hero .container, .boundary-layout, .verification-grid { grid-template-columns: 1fr; }
+      .hero .container { gap: 42px; }
+      .hero h1 { max-width: 820px; }
+      .install-layout { grid-template-columns: 1fr; }
+      .tab-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .tab-button { text-align: center; }
+      .config-layout { grid-template-columns: 1fr; }
+      .cta { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(calc(100% - 28px), var(--container)); }
+      .section { padding: 64px 0; }
+      .hero { padding: 62px 0 54px; }
+      .hero .container { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { font-size: 2.55rem; }
+      .menu-button { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        right: 14px;
+        left: 14px;
+        display: none;
+        align-items: stretch;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: #fff;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        gap: 4px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links > a:not(.button) { padding: 8px 2px; }
+      .language-switch { margin: 8px 0; align-self: flex-start; }
+      .brand img { width: 82px; }
+      .brand-product { display: none; }
+      .value-grid, .steps, .prompt-grid { grid-template-columns: 1fr; }
+      .tab-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tab-panel { padding: 22px; }
+      .agent-prompt pre, .code-block pre { padding: 18px; font-size: 0.8rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "DTC Attribution Doctor - Your Marketing Doctor Setup Guide",
+    "description": "English and Chinese one-conversation setup guide for DTC Attribution Doctor across supported AI agents.",
+    "url": "https://github.com/RTOAI/dtc-attribution-doctor",
+    "author": { "@type": "Organization", "name": "RTOAI", "url": "https://www.rto.ai/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span class="lang-en">Skip to main content</span><span class="lang-zh">跳到主要内容</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="https://www.rto.ai/" data-label-en="RTOAI home" data-label-zh="RTOAI 首页" aria-label="RTOAI home">
+        <img src="https://www.rto.ai/img/logo.png" alt="RTOAI">
+        <span class="brand-product">DTC Attribution Doctor</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="lang-en">Menu</span><span class="lang-zh">菜单</span>
+      </button>
+      <nav class="nav-links" id="nav-links" data-label-en="Main navigation" data-label-zh="主要导航" aria-label="Main navigation">
+        <a href="#why"><span class="lang-en">Capabilities</span><span class="lang-zh">产品能力</span></a>
+        <a href="#install"><span class="lang-en">Install</span><span class="lang-zh">安装</span></a>
+        <a href="#configure"><span class="lang-en">Connect data</span><span class="lang-zh">连接数据</span></a>
+        <a href="#examples"><span class="lang-en">Examples</span><span class="lang-zh">示例</span></a>
+        <a href="#faq"><span class="lang-en">FAQ</span><span class="lang-zh">常见问题</span></a>
+        <div class="language-switch" role="group" data-label-en="Language" data-label-zh="语言" aria-label="Language">
+          <button class="language-button" type="button" data-language="en" aria-pressed="true">EN</button>
+          <button class="language-button" type="button" data-language="zh-CN" aria-pressed="false">中文</button>
+        </div>
+        <a class="button button-primary" href="https://github.com/RTOAI/dtc-attribution-doctor">
+          <span class="lang-en">View on GitHub</span><span class="lang-zh">查看 GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="status-row">
+            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open source</span>
+            <span class="status-pill">Agent Skills</span>
+            <span class="status-pill">Preview v0.1.0</span>
+          </div>
+          <p class="eyebrow">Your Marketing Doctor</p>
+          <h1><span class="lang-en">DTC Attribution Doctor: diagnose before you optimize</span><span class="lang-zh">DTC Attribution Doctor：先诊断，再优化</span></h1>
+          <p>
+            <span class="lang-en">Give your existing AI agent a first-party marketing diagnosis layer. Paste one message with your Convbox API Key and the agent installs the skill, verifies data access, then moves from monitoring to depth-first diagnosis, prioritized actions, and reports.</span>
+            <span class="lang-zh">为你正在使用的 AI Agent 增加第一方营销诊断能力。把包含 Convbox API Key 的一段话发给 Agent，它会自动安装、验证数据连接，并完成从盯盘、深度诊断到优先行动建议和报告的闭环。</span>
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#install"><span class="lang-en">Get the install prompt</span><span class="lang-zh">获取安装 Prompt</span></a>
+            <a class="button button-secondary" href="https://github.com/RTOAI/dtc-attribution-doctor"><span class="lang-en">Read the repository</span><span class="lang-zh">查看源代码</span></a>
+          </div>
+        </div>
+
+        <div class="agent-prompt" data-label-en="Natural-language installation prompt" data-label-zh="自然语言安装 Prompt" aria-label="Natural-language installation prompt">
+          <div class="prompt-bar">
+            <span><span class="lang-en">Tell your agent</span><span class="lang-zh">告诉你的 Agent</span></span>
+            <button class="copy-button" type="button" data-copy="hero-install-prompt">Copy</button>
+          </div>
+          <pre id="hero-install-prompt"><code class="lang-en">Install and initialize DTC Attribution Doctor for me in this conversation.
+
+Source: https://github.com/RTOAI/dtc-attribution-doctor
+Convbox API Key: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}
+
+Inspect the repository and SKILL.md first, then use this agent's supported Skills installation method. Configure the supplied value as CONVBOX_API_KEY without repeating it or writing it into the repository. Reload the skill, run the documented configuration and read-only connection checks, and fix setup issues that stay within this skill. Ask before installing system-level software or changing anything outside this skill.
+
+When setup passes, use the default attribution model to analyze the last 7 days of advertising performance. Report installation status, API access, whether real data was returned, and the first diagnosis. End with: "DTC Attribution Doctor is ready."</code><code class="lang-zh">请在本次对话中为我安装并初始化 DTC Attribution Doctor。
+
+来源：https://github.com/RTOAI/dtc-attribution-doctor
+Convbox API Key：{{在这里填写你的 Convbox API Key}}
+
+先检查仓库和 SKILL.md，再使用当前 Agent 支持的 Skills 安装方式。把本消息中的值配置为 CONVBOX_API_KEY，不要复述，也不要写入仓库。重新加载 Skill，执行文档规定的配置检查和只读连接检查，并修复仅限于本 Skill 的配置问题。安装系统级软件或修改本 Skill 之外的环境前先询问我。
+
+验证通过后，使用默认归因模型分析最近 7 天的广告表现。请汇报安装状态、API 连接、是否取得真实数据和首次诊断，最后回复：“DTC Attribution Doctor 已准备就绪。”</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="compatibility" data-label-en="Supported AI agents" data-label-zh="支持的 AI Agent" aria-label="Supported AI agents">
+      <div class="container compatibility-inner">
+        <span class="compatibility-label"><span class="lang-en">Common Agent Skills clients</span><span class="lang-zh">常见 Agent Skills 客户端</span></span>
+        <span class="platform-chip">Codex</span>
+        <span class="platform-chip">Claude Code</span>
+        <span class="platform-chip">OpenClaw</span>
+        <span class="platform-chip">Hermes Agent</span>
+        <span class="platform-chip">WorkBuddy</span>
+        <span class="platform-chip">GitHub Copilot</span>
+        <span class="platform-chip">Gemini CLI</span>
+      </div>
+    </div>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Your Marketing Doctor</p>
+          <h2><span class="lang-en">A diagnosis layer for the agent your team already uses</span><span class="lang-zh">把营销诊断能力装进团队已经在用的 Agent</span></h2>
+          <p><span class="lang-en">Dashboards show what changed. DTC Attribution Doctor uses first-party evidence to explain why it changed, what deserves attention first, and what the team should investigate next.</span><span class="lang-zh">仪表盘告诉你发生了什么。DTC Attribution Doctor 基于第一方证据解释为什么发生、什么问题优先级最高，以及团队下一步应该先检查什么。</span></p>
+        </div>
+        <div class="value-grid">
+          <article class="value-item">
+            <div class="value-number">01 · Monitor and diagnose</div>
+            <h3><span class="lang-en">Find the issue, then trace the cause</span><span class="lang-zh">先发现问题，再追查原因</span></h3>
+            <p><span class="lang-en">Diagnose growth, ROAS, CPA, attribution, tracking, creative, funnel, and profit changes. Monitoring is host-triggered or scheduled batch analysis, not a real-time stream.</span><span class="lang-zh">诊断增长、ROAS、CPA、归因、追踪、素材、漏斗和利润变化。盯盘由宿主调用或定时触发，当前不是实时流式监控。</span></p>
+          </article>
+          <article class="value-item">
+            <div class="value-number">02 · Optimize with evidence</div>
+            <h3><span class="lang-en">Prioritize actions behind the recommendation</span><span class="lang-zh">让优化建议带上证据和优先级</span></h3>
+            <p><span class="lang-en">Turn diagnosis into budget, scaling, bidding, audience, and retargeting recommendations while keeping the supporting metrics and assumptions visible.</span><span class="lang-zh">把诊断转化为预算、扩量、出价、受众和再营销建议，同时保留支撑指标和业务假设。</span></p>
+          </article>
+          <article class="value-item">
+            <div class="value-number">03 · Decision-ready reports</div>
+            <h3><span class="lang-en">Turn diagnosis into a daily or weekly brief</span><span class="lang-zh">把诊断整理成日报或周报</span></h3>
+            <p><span class="lang-en">Generate daily, weekly, monthly, or custom-window reports that marketing teams can review without translating API fields or analysis-plan names.</span><span class="lang-zh">生成日报、周报、月报或自定义周期报告，市场团队无需理解 API 字段或分析方案名称。</span></p>
+          </article>
+          <article class="value-item">
+            <div class="value-number">04 · First-party truth</div>
+            <h3><span class="lang-en">Compare platform claims with first-party attribution</span><span class="lang-zh">用第一方归因校准平台自报数据</span></h3>
+            <p><span class="lang-en">Use Convbox attribution as the diagnostic foundation and Meta or Google self-reported metrics as comparison signals, including quantified over-reporting gaps.</span><span class="lang-zh">以 Convbox 归因作为诊断基础，把 Meta、Google 自报指标作为对比信号，并量化高报比例和价值差额。</span></p>
+          </article>
+          <article class="value-item">
+            <div class="value-number">05 · Ask naturally</div>
+            <h3><span class="lang-en">Let the skill route the question</span><span class="lang-zh">自然提问，由 Skill 自动路由</span></h3>
+            <p><span class="lang-en">Ask “Why did Meta ROAS fall last week?” The skill selects the relevant scenario and analysis-plan chain without requiring technical prompt syntax.</span><span class="lang-zh">直接问“为什么上周 Meta ROAS 降低了？”Skill 会自动选择对应场景和分析方案链。</span></p>
+          </article>
+          <article class="value-item">
+            <div class="value-number">06 · Human-controlled</div>
+            <h3><span class="lang-en">Keep execution with the marketing team</span><span class="lang-zh">实际执行仍由市场团队掌控</span></h3>
+            <p><span class="lang-en">The skill diagnoses and recommends. It does not silently change campaigns, bids, budgets, automations, or storefront pages.</span><span class="lang-zh">Skill 负责诊断和建议，不会静默修改 Campaign、出价、预算、自动化流程或店铺页面。</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title"><span class="lang-en">Install and run the first diagnosis in three steps</span><span class="lang-zh">三步完成安装和首次诊断</span></h2>
+          <p><span class="lang-en">Choose your agent, add the API Key to the prepared message, and let the agent complete setup and a read-only data check in the same conversation.</span><span class="lang-zh">选择你正在使用的 Agent，把 API Key 填入准备好的消息，同一次对话即可完成安装、配置和只读数据检查。</span></p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number"><span class="lang-en">Step 1</span><span class="lang-zh">第 1 步</span></div><h3><span class="lang-en">Copy your agent's message</span><span class="lang-zh">复制对应 Agent 的消息</span></h3><p><span class="lang-en">Choose the AI app below and replace the API Key placeholder in its prepared setup message.</span><span class="lang-zh">在下方选择 AI 应用，把准备好的安装消息中的 API Key 占位符替换掉。</span></p></article>
+          <article class="step"><div class="step-number"><span class="lang-en">Step 2</span><span class="lang-zh">第 2 步</span></div><h3><span class="lang-en">Approve scoped setup</span><span class="lang-zh">批准本 Skill 的安装操作</span></h3><p><span class="lang-en">The agent installs the skill, configures CONVBOX_API_KEY, reloads its environment, and runs the documented checks.</span><span class="lang-zh">Agent 会安装 Skill、配置 CONVBOX_API_KEY、重新加载环境并执行文档规定的检查。</span></p></article>
+          <article class="step"><div class="step-number"><span class="lang-en">Step 3</span><span class="lang-zh">第 3 步</span></div><h3><span class="lang-en">Review the first diagnosis</span><span class="lang-zh">查看首次诊断</span></h3><p><span class="lang-en">The same conversation confirms data access and analyzes a recent window before reporting that DTC Attribution Doctor is ready.</span><span class="lang-zh">同一对话会确认数据连接、分析最近周期，并报告 DTC Attribution Doctor 已准备就绪。</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Platform installation</p>
+          <h2><span class="lang-en">Choose your AI app and send one message</span><span class="lang-zh">选择你的 AI 应用，然后发送一段话</span></h2>
+          <p><span class="lang-en">The agent will handle installation, API Key setup, reload, and connection testing. You do not need to choose folders, run commands, or understand environment variables.</span><span class="lang-zh">Agent 会处理安装、API Key 设置、重新加载和连接测试。你不需要选择目录、运行命令，也不需要理解环境变量。</span></p>
+        </div>
+
+        <div class="install-layout" data-tabs="platforms">
+          <div class="tab-list" role="tablist" data-label-en="Choose an AI agent" data-label-zh="选择 AI Agent" aria-label="Choose an AI agent">
+            <button class="tab-button" id="tab-quick" type="button" role="tab" aria-selected="true" aria-controls="panel-quick"><span class="lang-en">Any supported agent</span><span class="lang-zh">通用安装</span></button>
+            <button class="tab-button" id="tab-codex" type="button" role="tab" aria-selected="false" aria-controls="panel-codex" tabindex="-1">OpenAI Codex</button>
+            <button class="tab-button" id="tab-claude" type="button" role="tab" aria-selected="false" aria-controls="panel-claude" tabindex="-1">Claude Code</button>
+            <button class="tab-button" id="tab-openclaw" type="button" role="tab" aria-selected="false" aria-controls="panel-openclaw" tabindex="-1">OpenClaw</button>
+            <button class="tab-button" id="tab-hermes" type="button" role="tab" aria-selected="false" aria-controls="panel-hermes" tabindex="-1">Hermes Agent</button>
+            <button class="tab-button" id="tab-workbuddy" type="button" role="tab" aria-selected="false" aria-controls="panel-workbuddy" tabindex="-1">WorkBuddy</button>
+            <button class="tab-button" id="tab-copilot" type="button" role="tab" aria-selected="false" aria-controls="panel-copilot" tabindex="-1">GitHub Copilot</button>
+            <button class="tab-button" id="tab-gemini" type="button" role="tab" aria-selected="false" aria-controls="panel-gemini" tabindex="-1">Gemini CLI</button>
+          </div>
+
+          <div>
+            <section class="tab-panel" id="panel-quick" role="tabpanel" aria-labelledby="tab-quick">
+              <h3><span class="lang-en">One message for supported AI apps</span><span class="lang-zh">适用于支持 Skills 的 AI 应用</span></h3>
+              <p><span class="lang-en">Use this message when you are not sure which platform option to choose.</span><span class="lang-zh">如果你不确定应该选择哪个平台，可以直接使用这段话。</span></p>
+              <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="prompt-quick">Copy</button></div><pre id="prompt-quick"><code class="lang-en">Please install and set up DTC Attribution Doctor for me automatically.
+
+Use https://github.com/RTOAI/dtc-attribution-doctor and the normal Skills installation method supported by this AI app.
+
+After installation, check whether Convbox data access is ready. Use this Convbox API Key for setup: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it in this app's secure credential or environment setting. Never repeat the key or write it into project files.
+
+Complete any required reload and run a read-only connection check. Ask me before installing extra third-party software or changing anything outside this skill. When setup is complete, say "DTC Attribution Doctor is ready" and give me one example marketing question.</code><code class="lang-zh">请自动帮我安装并配置 DTC Attribution Doctor。
+
+请使用 https://github.com/RTOAI/dtc-attribution-doctor。安装时使用当前 AI 应用正常支持的 Skills 安装方式。
+
+安装后，请检查 Convbox 数据访问是否可用。请使用本消息中的 Convbox API Key 完成配置：{{在这里填写你的 Convbox API Key}}。请保存到当前应用的安全凭证或环境设置中；不要重复显示 Key，也不要写入项目文件。
+
+请自动完成必要的重新加载并执行只读连接检查。安装额外第三方软件或修改本 Skill 之外的内容前，请先询问我。全部完成后，请告诉我“DTC Attribution Doctor 已准备就绪”，并给我一个营销分析问题示例。</code></pre></div>
+              <ol class="instruction-list"><li><span class="lang-en">Copy the message and send it to your company-approved AI agent.</span><span class="lang-zh">复制这段话，发送给公司批准使用的 AI Agent。</span></li><li><span class="lang-en">Approve the installation when the app asks.</span><span class="lang-zh">应用请求安装授权时，点击同意。</span></li><li><span class="lang-en">Replace the API Key placeholder before sending and wait for “DTC Attribution Doctor is ready.”</span><span class="lang-zh">发送前替换 API Key 占位符，然后等待“DTC Attribution Doctor 已准备就绪”。</span></li></ol>
+              <div class="notice notice-warning"><span class="lang-en"><strong>Use a trusted company account:</strong> the API Key may be retained in the conversation history. If your company policy does not allow secrets in chat, ask IT to provide the Key through the app's secure secret input instead.</span><span class="lang-zh"><strong>请使用公司批准的可信账户：</strong>API Key 可能保留在对话历史中。如果公司制度不允许在对话中提供凭证，请让 IT 通过应用的安全密钥输入功能配置。</span></div>
+            </section>
+
+            <section class="tab-panel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" hidden>
+              <h3>OpenAI Codex</h3>
+              <p><span class="lang-en">Copy this message to Codex. It will install the skill, use the supplied API Key, and complete the setup.</span><span class="lang-zh">把这段话发给 Codex，它会安装 Skill、使用消息中提供的 API Key，并完成配置。</span></p>
+              <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="prompt-codex">Copy</button></div><pre id="prompt-codex"><code class="lang-en">Please use your skill installer to install https://github.com/RTOAI/dtc-attribution-doctor for me and complete the setup automatically.
+
+After installation, check whether Convbox data access is ready. Use this Convbox API Key for setup: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it in Codex's secure user environment, make it available to the skill, and never repeat it or write it into project files.
+
+Reload the skill if needed and run a read-only connection check. Fix any safe setup issue you can, and ask before making changes outside this skill. When finished, say "DTC Attribution Doctor is ready" and give me one example marketing question.</code><code class="lang-zh">请使用你的 Skill 安装能力，为我安装 https://github.com/RTOAI/dtc-attribution-doctor，并自动完成配置。
+
+安装后，请检查 Convbox 数据访问是否可用。请使用本消息中的 Convbox API Key 完成配置：{{在这里填写你的 Convbox API Key}}。请保存到 Codex 的安全用户环境中，让 Skill 可以使用；不要再次显示 Key，也不要把它写入项目文件。
+
+如有需要，请重新加载 Skill 并执行只读连接检查。安全修复你能够处理的配置问题，修改本 Skill 之外的内容前先询问我。完成后告诉我“DTC Attribution Doctor 已准备就绪”，并给我一个营销分析问题示例。</code></pre></div>
+              <ol class="instruction-list"><li><span class="lang-en">Send the message to Codex.</span><span class="lang-zh">把这段话发送给 Codex。</span></li><li><span class="lang-en">Approve the installation when prompted.</span><span class="lang-zh">出现安装授权时点击同意。</span></li><li><span class="lang-en">Replace the API Key placeholder before sending, then wait for the ready message.</span><span class="lang-zh">发送前替换 API Key 占位符，然后等待准备完成提示。</span></li></ol>
+              <div class="notice notice-success"><span class="lang-en">Codex handles the installation location, secure environment setting, reload, and connection check.</span><span class="lang-zh">安装位置、安全环境设置、重新加载和连接检查都由 Codex 处理。</span></div>
+            </section>
+
+            <section class="tab-panel" id="panel-claude" role="tabpanel" aria-labelledby="tab-claude" hidden>
+              <h3>Claude Code</h3>
+              <p><span class="lang-en">Copy this message to Claude Code and let it finish installation and data access for you.</span><span class="lang-zh">把这段话发给 Claude Code，让它完成安装和数据访问配置。</span></p>
+              <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="prompt-claude">Copy</button></div><pre id="prompt-claude"><code class="lang-en">Please install https://github.com/RTOAI/dtc-attribution-doctor for me using Claude Code's supported Skills installation method, and complete the setup automatically.
+
+After installation, check whether Convbox data access is ready. Use this Convbox API Key for setup: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it in Claude Code's secure user environment, make it available to the skill, and never repeat it or write it into project files.
+
+Reload Claude Code if needed and run a read-only connection check. Ask before installing extra software or changing anything outside this skill. When finished, say "DTC Attribution Doctor is ready" and give me one example marketing question.</code><code class="lang-zh">请使用 Claude Code 支持的 Skills 安装方式，为我安装 https://github.com/RTOAI/dtc-attribution-doctor，并自动完成配置。
+
+安装后，请检查 Convbox 数据访问是否可用。请使用本消息中的 Convbox API Key 完成配置：{{在这里填写你的 Convbox API Key}}。请保存到 Claude Code 的安全用户环境中，让 Skill 可以使用；不要再次显示 Key，也不要把它写入项目文件。
+
+如有需要，请重新加载 Claude Code 并执行只读连接检查。安装额外软件或修改本 Skill 之外的内容前先询问我。完成后告诉我“DTC Attribution Doctor 已准备就绪”，并给我一个营销分析问题示例。</code></pre></div>
+              <ol class="instruction-list"><li><span class="lang-en">Send the message to Claude Code.</span><span class="lang-zh">把这段话发送给 Claude Code。</span></li><li><span class="lang-en">Approve the installation when prompted.</span><span class="lang-zh">出现安装授权时点击同意。</span></li><li><span class="lang-en">Replace the API Key placeholder before sending, then wait for the ready message.</span><span class="lang-zh">发送前替换 API Key 占位符，然后等待准备完成提示。</span></li></ol>
+              <div class="notice notice-success"><span class="lang-en">Claude Code handles the install location, secure setting, reload, and connection check.</span><span class="lang-zh">安装位置、安全设置、重新加载和连接检查都由 Claude Code 处理。</span></div>
+            </section>
+
+            <section class="tab-panel" id="panel-openclaw" role="tabpanel" aria-labelledby="tab-openclaw" hidden>
+              <h3>OpenClaw</h3>
+              <p><span class="lang-en">Ask OpenClaw to inspect the public GitHub repository, install only the declared skill, and complete data access and verification.</span><span class="lang-zh">让 OpenClaw 先检查公开 GitHub 仓库，只安装仓库声明的 Skill，再完成数据访问和验证。</span></p>
+              <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="prompt-openclaw">Copy</button></div><pre id="prompt-openclaw"><code class="lang-en">Please install and set up DTC Attribution Doctor for me.
+
+Before installing anything, inspect the repository, SKILL.md metadata, and setup requirements at https://github.com/RTOAI/dtc-attribution-doctor. If the skill asks you to install a third-party package or CLI, verify its source, maintainer, and package contents before running the install command.
+
+Install only the dtc-attribution-doctor skill from that repository using OpenClaw's supported GitHub or local Skills method after those checks pass.
+
+After installation, check whether Convbox data access is ready. Use this Convbox API Key for setup: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it in OpenClaw's secure credential or environment setting, make it available to this skill, and never repeat it or write it into project files.
+
+Use only setup requirements you can verify from the repository; do not invent missing requirements. Reload the skill and run a read-only connection check. Keep the work scoped to this skill and ask before installing extra software or making broader environment changes.
+
+When everything is ready, tell me "DTC Attribution Doctor is ready" and give me one example marketing question.</code><code class="lang-zh">请帮我安装并配置 DTC Attribution Doctor。
+
+安装任何内容之前，请先检查 https://github.com/RTOAI/dtc-attribution-doctor 的仓库、SKILL.md 元数据和配置要求。如果该 Skill 要求安装第三方软件包或 CLI，请在运行安装命令之前验证其来源、维护者和软件包内容。
+
+检查通过后，只使用 OpenClaw 支持的 GitHub 或本地 Skills 方式安装该仓库中的 dtc-attribution-doctor。
+
+安装后，请检查 Convbox 数据访问是否可用。请使用本消息中的 Convbox API Key 完成配置：{{在这里填写你的 Convbox API Key}}。请保存到 OpenClaw 的安全凭证或环境设置中，让本 Skill 可以使用；不要再次显示 Key，也不要把它写入项目文件。
+
+只能使用能够从仓库验证的配置要求，不得虚构缺失内容。请重新加载 Skill 并执行只读连接检查。所有操作仅限于本 Skill；安装额外软件或进行更大范围的环境修改前，请先询问我。
+
+全部完成后，请告诉我“DTC Attribution Doctor 已准备就绪”，并给我一个营销分析问题示例。</code></pre></div>
+              <ol class="instruction-list"><li><span class="lang-en">Send the message to OpenClaw.</span><span class="lang-zh">把这段话发送给 OpenClaw。</span></li><li><span class="lang-en">Approve installation after OpenClaw confirms the repository checks passed.</span><span class="lang-zh">OpenClaw 确认仓库检查通过后，再批准安装。</span></li><li><span class="lang-en">Replace the API Key placeholder before sending, then wait for the ready message.</span><span class="lang-zh">发送前替换 API Key 占位符，然后等待准备完成提示。</span></li></ol>
+              <div class="notice notice-success"><span class="lang-en">Verified source used by this guide: <a href="https://github.com/RTOAI/dtc-attribution-doctor">RTOAI/dtc-attribution-doctor</a></span><span class="lang-zh">本手册使用的已核对来源：<a href="https://github.com/RTOAI/dtc-attribution-doctor">RTOAI/dtc-attribution-doctor</a></span></div>
+            </section>
+
+            <section class="tab-panel" id="panel-hermes" role="tabpanel" aria-labelledby="tab-hermes" hidden>
+              <h3>Hermes Agent</h3>
+              <p><span class="lang-en">Copy this message to Hermes Agent and let it complete installation and data access.</span><span class="lang-zh">把这段话发给 Hermes Agent，让它完成安装和数据访问。</span></p>
+              <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="prompt-hermes">Copy</button></div><pre id="prompt-hermes"><code class="lang-en">Please install https://github.com/RTOAI/dtc-attribution-doctor for me using Hermes Agent's supported Skills installation method, and complete the setup automatically.
+
+After installation, check whether Convbox data access is ready. Use this Convbox API Key for setup: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it in Hermes Agent's secure user environment, make it available to the skill, and never repeat it or write it into project files.
+
+Reload Hermes Agent if needed and run a read-only connection check. Ask before installing extra software or changing anything outside this skill. When finished, say "DTC Attribution Doctor is ready" and give me one example marketing question.</code><code class="lang-zh">请使用 Hermes Agent 支持的 Skills 安装方式，为我安装 https://github.com/RTOAI/dtc-attribution-doctor，并自动完成配置。
+
+安装后，请检查 Convbox 数据访问是否可用。请使用本消息中的 Convbox API Key 完成配置：{{在这里填写你的 Convbox API Key}}。请保存到 Hermes Agent 的安全用户环境中，让 Skill 可以使用；不要再次显示 Key，也不要把它写入项目文件。
+
+如有需要，请重新加载 Hermes Agent 并执行只读连接检查。安装额外软件或修改本 Skill 之外的内容前先询问我。完成后告诉我“DTC Attribution Doctor 已准备就绪”，并给我一个营销分析问题示例。</code></pre></div>
+              <ol class="instruction-list"><li><span class="lang-en">Send the message to Hermes Agent.</span><span class="lang-zh">把这段话发送给 Hermes Agent。</span></li><li><span class="lang-en">Approve the installation when prompted.</span><span class="lang-zh">出现安装授权时点击同意。</span></li><li><span class="lang-en">Replace the API Key placeholder before sending, then wait for the ready message.</span><span class="lang-zh">发送前替换 API Key 占位符，然后等待准备完成提示。</span></li></ol>
+              <div class="notice notice-success"><span class="lang-en">Hermes Agent handles the install location, secure setting, reload, and connection check.</span><span class="lang-zh">安装位置、安全设置、重新加载和连接检查都由 Hermes Agent 处理。</span></div>
+            </section>
+
+            <section class="tab-panel" id="panel-workbuddy" role="tabpanel" aria-labelledby="tab-workbuddy" hidden>
+              <h3>WorkBuddy</h3>
+              <p><span class="lang-en">Give this message to a WorkBuddy agent that can inspect repositories, manage workspace files, and run setup commands.</span><span class="lang-zh">把这段话发给能够检查仓库、管理工作区文件并执行配置命令的 WorkBuddy Agent。</span></p>
+              <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="prompt-workbuddy">Copy</button></div><pre id="prompt-workbuddy"><code class="lang-en">Please inspect and install https://github.com/RTOAI/dtc-attribution-doctor using the Skills or workspace installation method available in WorkBuddy, then complete setup in this conversation.
+
+Use this Convbox API Key for setup: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it as CONVBOX_API_KEY in the secure user environment available to this WorkBuddy agent. Never repeat the key, write it into repository files, or include it in the final report.
+
+Reload the skill, run the repository's documented configuration and read-only connection checks, and keep all work scoped to this skill. Ask before installing system-level software or changing anything outside this skill.
+
+When setup passes, analyze the last 7 days using the default attribution model. Report whether the skill is installed, API access works, real data was returned, and the first diagnosis. End with: "DTC Attribution Doctor is ready."</code><code class="lang-zh">请检查并安装 https://github.com/RTOAI/dtc-attribution-doctor，使用 WorkBuddy 当前支持的 Skills 或工作区安装方式，并在本次对话中完成配置。
+
+请使用本消息中的 Convbox API Key：{{在这里填写你的 Convbox API Key}}。把它配置为当前 WorkBuddy Agent 安全用户环境中的 CONVBOX_API_KEY。不要复述 Key，不要写入仓库文件，也不要放入最终报告。
+
+重新加载 Skill，执行仓库文档规定的配置检查和只读连接检查，所有工作仅限于本 Skill。安装系统级软件或修改本 Skill 之外的内容前先询问我。
+
+验证通过后，使用默认归因模型分析最近 7 天。请汇报 Skill 是否安装、API 是否可用、是否取得真实数据和首次诊断，最后回复：“DTC Attribution Doctor 已准备就绪。”</code></pre></div>
+              <ol class="instruction-list"><li><span class="lang-en">Send the message to a WorkBuddy agent with workspace access.</span><span class="lang-zh">把消息发送给具备工作区权限的 WorkBuddy Agent。</span></li><li><span class="lang-en">Approve only changes scoped to this skill.</span><span class="lang-zh">只批准与本 Skill 相关的操作。</span></li><li><span class="lang-en">Replace the API Key placeholder before sending, then wait for the ready message.</span><span class="lang-zh">发送前替换 API Key 占位符，然后等待准备完成提示。</span></li></ol>
+              <div class="notice notice-warning"><span class="lang-en">A WorkBuddy conversation without workspace or command access can review the repository but cannot complete local installation.</span><span class="lang-zh">如果 WorkBuddy 对话没有工作区或命令权限，它只能审查仓库，无法完成本地安装。</span></div>
+            </section>
+
+            <section class="tab-panel" id="panel-copilot" role="tabpanel" aria-labelledby="tab-copilot" hidden>
+              <h3>GitHub Copilot</h3>
+              <p><span class="lang-en">Copy this message to a Copilot agent that can access your local project and install Skills.</span><span class="lang-zh">把这段话发给能够访问本地项目并安装 Skills 的 Copilot Agent。</span></p>
+              <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="prompt-copilot">Copy</button></div><pre id="prompt-copilot"><code class="lang-en">Please install https://github.com/RTOAI/dtc-attribution-doctor for GitHub Copilot using the supported Agent Skills method, and complete the setup automatically.
+
+After installation, check whether Convbox data access is ready. Use this Convbox API Key for setup: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it using the secure user environment available to this Copilot agent. Never repeat the key, place it in project files, or commit it.
+
+Reload Copilot if needed and run a read-only connection check. Ask before installing extra software or changing anything outside this skill. When finished, say "DTC Attribution Doctor is ready" and give me one example marketing question.</code><code class="lang-zh">请使用 GitHub Copilot 支持的 Agent Skills 方式，为我安装 https://github.com/RTOAI/dtc-attribution-doctor，并自动完成配置。
+
+安装后，请检查 Convbox 数据访问是否可用。请使用本消息中的 Convbox API Key 完成配置：{{在这里填写你的 Convbox API Key}}。请保存到当前 Copilot Agent 可用的安全用户环境中。不要再次显示 Key，不要写入项目文件，也不要提交到仓库。
+
+如有需要，请重新加载 Copilot 并执行只读连接检查。安装额外软件或修改本 Skill 之外的内容前先询问我。完成后告诉我“DTC Attribution Doctor 已准备就绪”，并给我一个营销分析问题示例。</code></pre></div>
+              <ol class="instruction-list"><li><span class="lang-en">Send the message to Copilot Agent.</span><span class="lang-zh">把这段话发送给 Copilot Agent。</span></li><li><span class="lang-en">Approve the installation when prompted.</span><span class="lang-zh">出现安装授权时点击同意。</span></li><li><span class="lang-en">Replace the API Key placeholder before sending, then wait for the ready message.</span><span class="lang-zh">发送前替换 API Key 占位符，然后等待准备完成提示。</span></li></ol>
+              <div class="notice notice-warning"><span class="lang-en">A chat-only Copilot window cannot install local files. Use Copilot's agent mode with local project access.</span><span class="lang-zh">纯对话式 Copilot 窗口无法安装本地文件，请使用能够访问本地项目的 Copilot Agent 模式。</span></div>
+            </section>
+
+            <section class="tab-panel" id="panel-gemini" role="tabpanel" aria-labelledby="tab-gemini" hidden>
+              <h3>Gemini CLI</h3>
+              <p><span class="lang-en">Copy this message to Gemini CLI and let it complete installation and data access.</span><span class="lang-zh">把这段话发给 Gemini CLI，让它完成安装和数据访问。</span></p>
+              <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="prompt-gemini">Copy</button></div><pre id="prompt-gemini"><code class="lang-en">Please install https://github.com/RTOAI/dtc-attribution-doctor for me using Gemini CLI's supported Skills installation method, and complete the setup automatically.
+
+After installation, check whether Convbox data access is ready. Use this Convbox API Key for setup: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it in Gemini CLI's secure user environment, make it available to the skill, and never repeat it or write it into project files.
+
+Reload Gemini CLI if needed and run a read-only connection check. Ask before installing extra software or changing anything outside this skill. When finished, say "DTC Attribution Doctor is ready" and give me one example marketing question.</code><code class="lang-zh">请使用 Gemini CLI 支持的 Skills 安装方式，为我安装 https://github.com/RTOAI/dtc-attribution-doctor，并自动完成配置。
+
+安装后，请检查 Convbox 数据访问是否可用。请使用本消息中的 Convbox API Key 完成配置：{{在这里填写你的 Convbox API Key}}。请保存到 Gemini CLI 的安全用户环境中，让 Skill 可以使用；不要再次显示 Key，也不要把它写入项目文件。
+
+如有需要，请重新加载 Gemini CLI 并执行只读连接检查。安装额外软件或修改本 Skill 之外的内容前先询问我。完成后告诉我“DTC Attribution Doctor 已准备就绪”，并给我一个营销分析问题示例。</code></pre></div>
+              <ol class="instruction-list"><li><span class="lang-en">Send the message to Gemini CLI.</span><span class="lang-zh">把这段话发送给 Gemini CLI。</span></li><li><span class="lang-en">Approve the installation when prompted.</span><span class="lang-zh">出现安装授权时点击同意。</span></li><li><span class="lang-en">Replace the API Key placeholder before sending, then wait for the ready message.</span><span class="lang-zh">发送前替换 API Key 占位符，然后等待准备完成提示。</span></li></ol>
+              <div class="notice notice-success"><span class="lang-en">Gemini CLI handles the install location, secure setting, reload, and connection check.</span><span class="lang-zh">安装位置、安全设置、重新加载和连接检查都由 Gemini CLI 处理。</span></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-brand" id="configure">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Connect your data</p>
+          <h2><span class="lang-en">Let the agent finish the Convbox connection</span><span class="lang-zh">让 Agent 帮你完成 Convbox 数据连接</span></h2>
+          <p><span class="lang-en">You do not need to set an environment variable yourself. Put the Key into the prepared message once; the agent configures CONVBOX_API_KEY, reloads its environment, and checks the connection.</span><span class="lang-zh">你不需要自己设置环境变量。只需把 Key 填入准备好的消息，Agent 会配置 CONVBOX_API_KEY、重新加载环境并检查连接。</span></p>
+        </div>
+        <div class="config-layout">
+          <article class="config-card">
+            <h3><span class="lang-en">What you need to do</span><span class="lang-zh">你需要做什么</span></h3>
+            <ol class="instruction-list">
+              <li><span class="lang-en">Use a company-approved AI agent account.</span><span class="lang-zh">使用公司批准的 AI Agent 账户。</span></li>
+              <li><span class="lang-en">Prepare the API Key issued by Convbox.</span><span class="lang-zh">准备好 Convbox 提供的 API Key。</span></li>
+              <li><span class="lang-en">Replace the API Key placeholder before sending.</span><span class="lang-zh">发送前替换 API Key 占位符。</span></li>
+            </ol>
+          </article>
+          <article class="config-card">
+            <h3><span class="lang-en">What the agent will do</span><span class="lang-zh">Agent 会做什么</span></h3>
+            <ol class="instruction-list">
+              <li><span class="lang-en">Check whether data access already works.</span><span class="lang-zh">检查数据访问是否已经可用。</span></li>
+              <li><span class="lang-en">Save the Key securely without repeating it.</span><span class="lang-zh">安全保存 Key，并且不再重复显示。</span></li>
+              <li><span class="lang-en">Reload the app and run a read-only connection test.</span><span class="lang-zh">重新加载应用并执行只读连接测试。</span></li>
+            </ol>
+          </article>
+        </div>
+        <div class="code-block" style="margin-top:24px"><div class="code-block-header"><span><span class="lang-en">Ask the agent to finish setup</span><span class="lang-zh">让 Agent 完成配置</span></span><button class="copy-button" type="button" data-copy="config-agent-prompt">Copy</button></div><pre id="config-agent-prompt"><code class="lang-en">Please finish the DTC Attribution Doctor data setup in this conversation. Use this Convbox API Key: {{PASTE_YOUR_CONVBOX_API_KEY_HERE}}. Configure it as CONVBOX_API_KEY using this app's secure credential or user environment setting, and never repeat it or write it into project files. Reload anything needed, run the documented configuration check and one read-only connection test, then tell me whether DTC Attribution Doctor is ready.</code><code class="lang-zh">请在本次对话中完成 DTC Attribution Doctor 数据配置。使用这个 Convbox API Key：{{在这里填写你的 Convbox API Key}}。通过当前应用的安全凭证或用户环境设置把它配置为 CONVBOX_API_KEY，不要再次显示，也不要写入项目文件。完成必要的重新加载，执行文档规定的配置检查和一次只读连接测试，然后告诉我 DTC Attribution Doctor 是否准备就绪。</code></pre></div>
+        <div class="notice notice-success" style="margin-top:24px"><span class="lang-en"><strong>Automatic validation:</strong> the agent uses a read-only request to distinguish a valid connection from an invalid Key, missing permission, network error, or an empty data window.</span><span class="lang-zh"><strong>自动验证：</strong>Agent 会通过只读请求区分连接成功、Key 无效、权限不足、网络错误或当前周期无数据。</span></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="verify-title">
+      <div class="container verification-grid">
+        <div>
+          <div class="section-heading" style="margin-bottom:24px">
+            <p class="eyebrow">Verification</p>
+            <h2 id="verify-title"><span class="lang-en">Wait for one clear ready message</span><span class="lang-zh">等待一条明确的准备完成提示</span></h2>
+            <p><span class="lang-en">The agent should confirm installation and data access in plain language. You do not need to interpret technical check results.</span><span class="lang-zh">Agent 应使用简单语言确认安装和数据访问状态，你不需要理解技术检查结果。</span></p>
+          </div>
+          <div class="code-block"><div class="code-block-header"><span>Prompt</span><button class="copy-button" type="button" data-copy="verify-prompt">Copy</button></div><pre id="verify-prompt"><code class="lang-en">Please check that DTC Attribution Doctor is ready to use. Confirm that the skill is installed and Convbox data access works without showing my API Key. If something is missing, safely fix it or tell me exactly what approval or information you need. Run one small read-only connection test. When everything is ready, reply: "DTC Attribution Doctor is ready."</code><code class="lang-zh">请检查 DTC Attribution Doctor 是否已经可以使用。确认 Skill 已安装并且 Convbox 数据访问正常，但不要显示我的 API Key。如果仍有缺失，请安全修复，或者明确告诉我需要批准什么、提供什么信息。执行一次小型只读连接测试。全部正常后，请回复：“DTC Attribution Doctor 已准备就绪。”</code></pre></div>
+        </div>
+        <aside>
+          <div class="notice notice-success"><strong><span class="lang-en">Expected result</span><span class="lang-zh">预期结果</span></strong></div>
+          <ul class="check-list" style="margin-top:18px">
+            <li><span class="lang-en">The agent says the skill is installed</span><span class="lang-zh">Agent 确认 Skill 已安装</span></li>
+            <li><span class="lang-en">The agent says Convbox data access works</span><span class="lang-zh">Agent 确认 Convbox 数据访问正常</span></li>
+            <li><span class="lang-en">Your API Key is not displayed again</span><span class="lang-zh">API Key 没有被再次显示</span></li>
+            <li><span class="lang-en">You receive the message “DTC Attribution Doctor is ready”</span><span class="lang-zh">你收到“DTC Attribution Doctor 已准备就绪”提示</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="examples">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Example questions</p>
+          <h2><span class="lang-en">Ask in business language</span><span class="lang-zh">使用业务语言直接提问</span></h2>
+          <p><span class="lang-en">You do not need to specify API endpoints or exact metric fields. State the store context, time range, channel, and business concern when known.</span><span class="lang-zh">无需指定 API 端点或精确字段。已知时说明店铺背景、时间范围、渠道和业务关注点即可。</span></p>
+        </div>
+        <div class="prompt-grid">
+          <article class="prompt-item"><div class="tag">ROAS diagnosis</div><p><span class="lang-en">“Meta ROAS dropped last week. Can you analyze the main reasons?”</span><span class="lang-zh">“我上周 Meta 的 ROAS 降低了，能帮我分析主要原因吗？”</span></p></article>
+          <article class="prompt-item"><div class="tag">Budget allocation</div><p><span class="lang-en">“Based on first-party attribution for the last 30 days, which channels should receive more budget?”</span><span class="lang-zh">“根据最近 30 天的第一方归因，哪些渠道应该增加预算？”</span></p></article>
+          <article class="prompt-item"><div class="tag">Funnel health</div><p><span class="lang-en">“Where are customers dropping out of the onsite funnel, and which pages should we fix first?”</span><span class="lang-zh">“用户主要卡在站内漏斗的哪一步，哪些页面应该优先修复？”</span></p></article>
+          <article class="prompt-item"><div class="tag">Data discrepancy</div><p><span class="lang-en">“Why do Meta and Google conversions disagree with the orders in my store?”</span><span class="lang-zh">“为什么 Meta 和 Google 的转化与店铺实际订单对不上？”</span></p></article>
+          <article class="prompt-item"><div class="tag">Creative</div><p><span class="lang-en">“Which creatives show signs of fatigue? Rank them by business impact.”</span><span class="lang-zh">“哪些素材已经出现疲劳？请按业务影响排序。”</span></p></article>
+          <article class="prompt-item"><div class="tag">Profit</div><p><span class="lang-en">“Which campaigns report strong ROAS but contribute little or no profit?”</span><span class="lang-zh">“哪些 Campaign 看起来 ROAS 很高，但实际没有贡献利润？”</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="boundary-title">
+      <div class="container boundary-layout">
+        <div class="boundary-flow" data-label-en="Analysis flow" data-label-zh="分析流程" aria-label="Analysis flow">
+          <div class="flow-node"><span class="lang-en">Your natural-language question</span><span class="lang-zh">你的自然语言问题</span></div>
+          <div class="flow-arrow"><span class="lang-en">↓ scenario routing</span><span class="lang-zh">↓ 场景路由</span></div>
+          <div class="flow-node">SKILL.md + functions.md + analysis plan</div>
+          <div class="flow-arrow"><span class="lang-en">↓ read-only requests</span><span class="lang-zh">↓ 只读请求</span></div>
+          <div class="flow-node"><span class="lang-en">Convbox aggregate API</span><span class="lang-zh">Convbox 聚合 API</span></div>
+          <div class="flow-arrow"><span class="lang-en">↓ evidence and metric scope</span><span class="lang-zh">↓ 证据与指标口径</span></div>
+          <div class="flow-node"><span class="lang-en">Diagnosis, priority actions, and report</span><span class="lang-zh">诊断结论、优先行动与报告</span></div>
+        </div>
+        <div class="boundary-copy">
+          <p class="eyebrow" style="color:#9fc1ff">Data and safety</p>
+          <h2 id="boundary-title"><span class="lang-en">Read data, keep decisions human</span><span class="lang-zh">读取数据，保留人工决策</span></h2>
+          <p><span class="lang-en">The skill consumes aggregate Convbox responses. It does not perform customer-level ETL and does not modify ad accounts or storefront settings.</span><span class="lang-zh">Skill 只使用 Convbox 返回的聚合结果，不执行客户级 ETL，也不会修改广告账户或店铺配置。</span></p>
+          <ul class="check-list">
+            <li><span class="lang-en">No budget, bid, campaign, flow, or page changes</span><span class="lang-zh">不会修改预算、出价、Campaign、Flow 或页面</span></li>
+            <li><span class="lang-en">Platform passthrough data is used only for discrepancy comparison</span><span class="lang-zh">平台透传数据只用于差异比较</span></li>
+            <li><span class="lang-en">Profit analysis requires configured cost data</span><span class="lang-zh">利润分析需要已配置成本数据</span></li>
+            <li><span class="lang-en">High-impact recommendations require human review</span><span class="lang-zh">高影响建议必须由业务人员复核</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">FAQ</p><h2><span class="lang-en">Common questions</span><span class="lang-zh">常见问题</span></h2></div>
+        <div class="faq">
+          <details><summary><span class="lang-en">Can I really complete setup by talking to the agent?</span><span class="lang-zh">真的可以通过自然语言完成安装配置吗？</span></summary><p><span class="lang-en">Yes, when the agent can install Skills and change its own local settings, such as Codex or another agent application with workspace access. Replace the API Key placeholder, send the platform message, and approve the scoped installation. The agent handles setup and the connection check. A chat-only model without access to your device cannot install the skill.</span><span class="lang-zh">可以，但 Agent 必须能够安装 Skills 并修改自己的本地设置，例如 Codex 或其他具备工作区权限的 Agent 应用。替换 API Key 占位符、发送对应平台消息并批准本 Skill 的安装操作，其余配置和连接检查由 Agent 完成。无法访问设备的纯对话模型不能完成安装。</span></p></details>
+          <details><summary><span class="lang-en">Is it safe to provide the API Key in the conversation?</span><span class="lang-zh">在对话中提供 API Key 安全吗？</span></summary><p><span class="lang-en">Only do this in a company-approved, trusted agent account because conversation history may be retained. The agent must save the Key in its secure credential or environment setting, never repeat it, and never write it into project files. If your company does not allow secrets in chat, ask IT to use the application's secure secret input. Revoke and replace any Key sent to an untrusted conversation.</span><span class="lang-zh">只能在公司批准的可信 Agent 账户中这样操作，因为对话历史可能被保留。Agent 必须把 Key 保存到安全凭证或环境设置中，不得重复显示，也不得写入项目文件。如果公司不允许在对话中提供凭证，请让 IT 使用应用的安全密钥输入功能。任何发送到不可信对话的 Key 都应立即撤销并更换。</span></p></details>
+          <details><summary><span class="lang-en">Is this an MCP Server?</span><span class="lang-zh">这是 MCP Server 吗？</span></summary><p><span class="lang-en">No. The current public release is an Agent Skills repository. It uses <code>SKILL.md</code>, data contracts, and analysis plans to guide a skill-capable agent in calling Convbox APIs. Clients that only support MCP configuration cannot use this repository directly.</span><span class="lang-zh">不是。当前公开版本是 Agent Skills 仓库，通过 <code>SKILL.md</code>、数据契约和分析 Plans 指导支持 Skills 的 Agent 调用 Convbox API。只支持 MCP 配置的客户端目前不能直接使用本仓库。</span></p></details>
+          <details><summary><span class="lang-en">Does installation grant Convbox data access?</span><span class="lang-zh">安装后会自动获得 Convbox 数据权限吗？</span></summary><p><span class="lang-en">No. A valid Convbox account and API Key are still required. The setup message provides a Key placeholder so the trusted agent can configure CONVBOX_API_KEY and verify the connection in the same conversation.</span><span class="lang-zh">不会，仍然需要有效的 Convbox 账户和 API Key。安装消息提供了 Key 占位符，可信 Agent 会在同一次对话中配置 CONVBOX_API_KEY 并验证连接。</span></p></details>
+          <details><summary><span class="lang-en">Does “always-on monitoring” mean real-time alerts?</span><span class="lang-zh">“持续盯盘”是否代表实时告警？</span></summary><p><span class="lang-en">Not in the current release. Monitoring runs when the host agent invokes the skill or on a schedule configured by that host. It is batch analysis, not a real-time event stream.</span><span class="lang-zh">当前版本不是实时告警。盯盘需要由宿主 Agent 主动调用，或由宿主配置定时任务触发；它属于批处理分析，不是实时事件流。</span></p></details>
+          <details><summary><span class="lang-en">Will different models produce identical answers?</span><span class="lang-zh">不同模型会生成完全一致的答案吗？</span></summary><p><span class="lang-en">Core API data and metric definitions should remain consistent, but wording, ranking, and recommendation detail can vary by model. Review the evidence and use a consistent model for formal comparisons.</span><span class="lang-zh">核心接口数据和指标口径应保持一致，但表达、排序和建议细节可能因模型不同而变化。正式对比时应检查证据并统一模型环境。</span></p></details>
+          <details><summary><span class="lang-en">Will the skill change my advertising budget automatically?</span><span class="lang-zh">Skill 会自动调整广告预算吗？</span></summary><p><span class="lang-en">No. It provides analysis and recommendations only. Users must review and execute changes in the relevant advertising or commerce platform.</span><span class="lang-zh">不会。Skill 只提供分析和建议，实际变更必须由用户在对应广告或电商平台中审核并执行。</span></p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-brand">
+      <div class="container cta">
+        <h2><span class="lang-en">Give your next ecommerce diagnosis to your AI agent</span><span class="lang-zh">把下一次电商诊断交给你的 AI Agent</span></h2>
+        <div class="cta-actions">
+          <a class="button button-primary" href="#install"><span class="lang-en">Choose a platform</span><span class="lang-zh">选择平台</span></a>
+          <a class="button button-secondary" href="https://github.com/RTOAI/dtc-attribution-doctor">GitHub Repository</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 RTOAI · DTC Attribution Doctor · MIT-0</p>
+      <div class="footer-links">
+        <a href="https://www.rto.ai/">RTOAI</a>
+        <a href="https://github.com/RTOAI/dtc-attribution-doctor">GitHub</a>
+        <a href="https://github.com/RTOAI/dtc-attribution-doctor/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/RTOAI/dtc-attribution-doctor/blob/main/LICENSE">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const pageMetadata = {
+      en: {
+        title: 'DTC Attribution Doctor - Your Marketing Doctor | Setup Guide',
+        description: 'Install DTC Attribution Doctor in one conversation, connect first-party attribution data, and start evidence-backed ecommerce diagnosis with your AI agent.'
+      },
+      'zh-CN': {
+        title: 'DTC Attribution Doctor - 你的营销诊断助手 | 安装指南',
+        description: '在一次对话中安装 DTC Attribution Doctor、连接第一方归因数据，并让 AI Agent 开始有证据支撑的电商诊断。'
+      }
+    };
+
+    let currentLanguage = 'en';
+    const languageButtons = Array.from(document.querySelectorAll('[data-language]'));
+
+    function setLanguage(language) {
+      currentLanguage = language === 'zh-CN' ? 'zh-CN' : 'en';
+      document.documentElement.lang = currentLanguage;
+      document.title = pageMetadata[currentLanguage].title;
+      document.querySelector('meta[name="description"]').content = pageMetadata[currentLanguage].description;
+
+      languageButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.language === currentLanguage));
+      });
+
+      document.querySelectorAll('[data-label-en]').forEach((element) => {
+        element.setAttribute('aria-label', currentLanguage === 'zh-CN' ? element.dataset.labelZh : element.dataset.labelEn);
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((button) => {
+        if (!button.dataset.copyState) button.textContent = currentLanguage === 'zh-CN' ? '复制' : 'Copy';
+      });
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener('click', () => setLanguage(button.dataset.language));
+    });
+
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('#nav-links');
+
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!open));
+      navLinks.classList.toggle('open', !open);
+    });
+
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('open');
+      }
+    });
+
+    function activateTab(tab) {
+      const group = tab.closest('[data-tabs]');
+      const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+      });
+    }
+
+    document.querySelectorAll('[data-tabs]').forEach((group) => {
+      const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let nextIndex = index;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = tabs.length - 1;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          activateTab(tabs[nextIndex]);
+          tabs[nextIndex].focus();
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const target = document.getElementById(button.dataset.copy);
+        const value = target ? target.innerText.trim() : '';
+        if (!value) return;
+
+        try {
+          await navigator.clipboard.writeText(value);
+          button.dataset.copyState = 'success';
+          button.textContent = currentLanguage === 'zh-CN' ? '已复制' : 'Copied';
+        } catch {
+          button.dataset.copyState = 'error';
+          button.textContent = currentLanguage === 'zh-CN' ? '复制失败' : 'Copy failed';
+        }
+
+        window.setTimeout(() => {
+          delete button.dataset.copyState;
+          button.textContent = currentLanguage === 'zh-CN' ? '复制' : 'Copy';
+        }, 1600);
+      });
+    });
+
+    setLanguage('en');
+  </script>
+</body>
+</html>

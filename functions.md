@@ -2,7 +2,7 @@
 
 ## Metadata
 
-- **version**: 1.1.0
+- **version**: 1.2.0
 - **Related files**:
   - [`access.yaml`](access.yaml) — API field definitions and samples (this file's "Data Interfaces" section is tightly bound to it)
   - [`SKILL.md`](SKILL.md) — Default entry point and capability scope
@@ -10,7 +10,7 @@
   - `utilities/` — On-the-fly synthesis tools (e.g. web page / chart generation)
 - **Role**: This file is the "data-access layer + scenario-permission table." `access.yaml` answers "how to call the interface and what the fields are"; this file answers "**which interface for which scenario, how to read the key metrics, and which scenarios are open to whom**."
 - **Credentials**: All data fetches carry `CONVBOX_API_KEY` via the `ApiKey` header (read from an environment variable, **never written into any file in the package**).
-- **Business preconditions**: The user has registered and configured the Convbox product and generated an API Key; Convbox already holds a complete data map and exposes **pre-aggregated** data through the 9 interfaces below. This Skill consumes aggregated results only — it performs no detail-level ETL.
+- **Business preconditions**: The user has registered and configured the Convbox product and generated an API Key; Convbox already holds a complete data map and exposes model configuration plus **pre-aggregated** data through the 10 interfaces below. This Skill consumes configuration and aggregated results only — it performs no detail-level ETL.
 
 ---
 
@@ -27,17 +27,18 @@
 | 7 | `web_analysis_list` | On-site conversion funnel (home→product page→add-to-cart→purchase) | unique_users, product_view_users, atc_users, purchases, purchases_rate, engagement_rate |
 | 8 | `meta_query` | Meta platform native-caliber pass-through (for discrepancy comparison) | platform-native fields (spend, etc.) |
 | 9 | `google_query` | Google platform native-caliber pass-through (GAQL, for discrepancy comparison) | GAQL SELECT fields |
+| 10 | `setting_models` | Before model-dependent analysis, discover the store's built-in and custom attribution models | top-level array of model, description |
 
 ### Data-caliber notes (must follow)
 
 1. **Do not mix the two ROAS calibers**: `roas` = Convbox first-party true attribution; `ad_net_roas` = self-reported by the ad platform. The platform systematically overstates due to view-through / brand-keyword cannibalization / returning customers being counted, so **budget and scaling decisions trust `roas` only**; `ad_net_roas` is for comparison to reveal the magnitude of overstatement (`ad_net_roas − roas`).
-2. **Keep the attribution model consistent**: `model` (First click / Last click / Linear / Time decay / Data driven) changes attribution results; any comparison/trend must use the **same model**, default `First click`.
+2. **Discover and keep the attribution model consistent**: before the first model-dependent request in a session, call `setting_models`. Its top-level array is authoritative and may contain custom values; match preferences case-insensitively but pass the exact returned `model` string. Any comparison/trend must use that same value; use `first click` only as the fallback when it is present in the returned list.
 3. **`conversions` semantics**: `conversions` = primary conversions per the selected `goal`. Note the response field is `conversions` but to **sort** by it you must pass `sort_by=main_conversions` (see note 12). `new_lead_conversions` = new-customer conversions (0 when not instrumented). The new-customer caliber is central to judging "real incrementality vs cannibalization."
 4. **Profit depends on cost configuration**: `profit / margin` require the shop to have COGS/shipping/fee rates configured in Convbox; if unconfigured, these fields may be empty — profit-type scenarios must first confirm costs are configured, otherwise degrade to a non-profit version and state so. all-attribution uses `profit/margin`, and `margin` is a **decimal** (0.27 = 27%).
 5. **`dimensions` takes a single-value string**: all list interfaces' `dimensions` must be passed as a single-value string (e.g. `"channel"`). ad-analysis rejects any array with `code:400`; web-analysis tolerates a 1-element array but rejects multi-element arrays with `code:400` (older builds may instead collapse into a single erroneous `total:1` row). Also note `all_attribution_list`/`all_attribution_sum` live at `/api/all-attribution/...` — without the `/api/` prefix the gateway returns a bare `{code:404}`. `source/medium/landing_page` are empty when not instrumented.
 6. **Unit calibers**: `margin` and `cvr` are returned as **decimals** (multiply by 100); `ctr`'s caliber is inconsistent with `cvr` (apparently already a percentage), confirm field by field before use.
 7. **Pass-through result keys differ**: `meta_query` results are in `data.data` (not `records`, with `paging.cursors`); `google_query` results are in `data.results` (nested camelCase, `metrics.costMicros÷1e6` gives USD).
-8. **Judge success by code**: successful responses are actually HTTP **201** with `message` = `Service succeed`; always judge by `code===1`, not by HTTP 200 or hard-matching the message.
+8. **Judge success by the documented response shape**: enveloped data endpoints return HTTP **201** with `message` = `Service succeed`; judge them by `code===1`, not by HTTP 200 or hard-matching the message. `setting_models` is the exception: accept any 2xx response whose top-level value is the documented array.
 9. **Pair detail with summary**: `all_attribution_list` (#5) and `all_attribution_sum` (#6) must be called paired with the **same parameters** — anchor the whole with the summary first, then drill into the detail.
 10. **Pass-through is for comparison only**: `meta_query`/`google_query` return platform-native calibers and **must not be added directly to Convbox attribution calibers**; use only for "platform data vs on-site attribution discrepancy" diagnosis; their platform-side rate limits are stricter, so fetch the fewest fields needed.
 11. **Empty data ≠ 0**: empty `records` may mean no data in the range, **or that the scenario is not open to the current subscription tier** (see section 2) — in no case should you **fabricate conclusions from empty data**; state it truthfully.

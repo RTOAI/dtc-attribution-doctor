@@ -59,7 +59,7 @@ python utilities/config-health-check/config_health_check.py
 
 - **OK** —— 通过。空数据（区间内无记录）记 OK 并提示「不据空编造结论」。
 - **WARN** —— schema 偏差（缺/多字段）、封套缺字段。access 响应侧为「代表性 schema」，线上字段可能演进，故记警告而非失败。
-- **FAIL** —— 配置缺失、连通失败、HTTP 异常、非 JSON、或 `code != 1`。
+- **FAIL** —— 配置缺失、连通失败、HTTP 异常、非 JSON、封套接口 `code != 1`，或响应不符合端点声明的对象/顶层数组形态。
 - **SKIP** —— 前置不满足（如透传端点无已连接账户）。
 
 透传端点（meta_query / google_query）会先经 connection_source 解析真实 account_id，无连接账户则 SKIP。

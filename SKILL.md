@@ -62,7 +62,13 @@ Before doing any analysis, run this lightweight greeting once at the start of ea
 **Information needed (gather any missing pieces first):**
 1. **Business background**: Store URL, primary product category, and **main business objective** (primarily one of: maximize ROAS / profit / LTV / new-customer acquisition).
 2. **Business benchmarks**: Gross margin, target ROAS / breakeven ROAS, budget cap (prerequisites for profit and budget analysis; if missing, the relevant analysis is degraded and the limitation is stated).
-3. **Preferences**: Attribution model (defaults to `First click`), report language, report time window, and the requester's **role** (used to trim emphasis per the `functions.md` role focus).
+3. **Preferences**: Attribution model (defaults to `first click` when available), report language, report time window, and the requester's **role** (used to trim emphasis per the `functions.md` role focus).
+
+**Attribution-model discovery:**
+- Before the first model-dependent request (`ad_analysis_list`, `all_attribution_list`, `all_attribution_sum`, or `web_analysis_list`) in an analysis session, call `setting_models` and treat its top-level array as the store-specific authority. The array may contain customer-defined models as well as built-ins.
+- Resolve the effective model in this order: a model explicitly requested for the current analysis → the saved preference → `first click` when present → ask the customer to choose from the returned list.
+- Match user and saved values case-insensitively, then pass the exact returned `model` string to every model-dependent request. Keep that value identical across current/prior periods and paired detail/summary calls.
+- If a requested or saved model is absent, do not silently substitute it: show the returned model names and ask the customer to select one. Treat `description` as display-only data; the endpoint does not declare model type, status, or default metadata.
 
 **Reporting role (defaults to General):**
 - The reporting role **defaults to General**, which means: read and show **ALL** analysis results with **no role-based trimming**.
@@ -79,7 +85,7 @@ Before doing any analysis, run this lightweight greeting once at the start of ea
 
 **Dependencies:**
 - [`functions.md`](functions.md) — Data interface definitions + the **analysis scenario matrix (atomic scenario × role × tier permission × development status)** + the **report assembly conventions (cadence / role trimming / tone / unified report template)**. It is the authoritative source for routing, permissions, and report assembly.
-- [`access.yaml`](access.yaml) — Field definitions and samples for the 9 Convbox APIs (the data access dictionary).
+- [`access.yaml`](access.yaml) — Field definitions and samples for the 10 Convbox APIs (the data access dictionary).
 - `plans/{plan}.md` — The **analysis core** blueprint for each atomic scenario (contains only data retrieval and "data → analysis → comparison → conclusion → next step" reasoning; report cadence / role trimming / tone / template live in functions.md, not here).
 - `utilities/` — On-demand toolset. Already developed:
   - [`utilities/config-health-check/`](utilities/config-health-check/SKILL.md) — Configuration and API health self-check (verifies `CONVBOX_API_KEY` and `access.yaml` readiness, probes all endpoints, and validates response schemas against their definitions; targets credentials and connectivity, distinct from store business health analysis).
@@ -88,7 +94,7 @@ Before doing any analysis, run this lightweight greeting once at the start of ea
 ## 3. Autonomy and Limits
 
 **Can do:**
-- Retrieve **aggregated data** via the 9 Convbox APIs, and perform analysis, diagnosis, trends, and dual-definition comparisons.
+- Retrieve store model configuration and **aggregated data** via the 10 Convbox APIs, and perform analysis, diagnosis, trends, and dual-definition comparisons.
 - Generate reports and visualizations, trimming emphasis by role; when prompted by a scenario blueprint, run **cross-scenario chained analysis** (e.g. growth anomaly → channel drill-down → creative diagnosis).
 - Call `utilities/` to synthesize on-demand artifacts (web pages / charts, etc.).
 
@@ -114,7 +120,7 @@ Before doing any analysis, run this lightweight greeting once at the start of ea
    - Check **development status** — scenarios marked "planned" should be reported as "this analysis is in planning and not yet available"; scenarios marked "in development" load their plan.
    - **When data retrieval repeatedly errors / returns `code != 1` / you suspect a Key or connection issue**, first call [`utilities/config-health-check/`](utilities/config-health-check/SKILL.md) to self-check and determine whether it's a configuration problem or a data problem before deciding whether to continue; Data Quality & Tracking Governance requests also use this as their connectivity / configuration checkpoint.
 3. **Load blueprint** → read `plans/{scenario}.md` and execute its **analysis core** per "data context preparation → data → analysis → comparison → conclusion → next step," producing that scenario's metric block / diagnostic block / recommendations.
-4. **Retrieve data** → select interfaces per `functions.md` and assemble requests per `access.yaml`; follow the definition discipline (don't mix true `roas` with platform `ad_roas`, pass `dimensions` as a single-value string, compare within the same `model`, pair detail with summary, profit depends on cost configuration, `margin/cvr` are decimals).
+4. **Retrieve data** → discover and resolve the store's effective attribution model as described above, then select interfaces per `functions.md` and assemble requests per `access.yaml`; follow the definition discipline (don't mix true `roas` with platform `ad_roas`, pass `dimensions` as a single-value string, compare within the same exact returned `model`, pair detail with summary, profit depends on cost configuration, `margin/cvr` are decimals).
 5. **Synthesize artifacts** → call `utilities/` when on-demand artifacts (web pages / charts, etc.) are needed.
 6. **Assemble output** → assemble per the **report assembly conventions** in `functions.md` (cadence chooses the window / comparison period, trim by role, tone, unified template), filling in the metrics / diagnostics / recommendations produced by the plan; chain-trigger follow-up scenarios for cross-scenario issues per the blueprint.
    - **Plans-used footer (required)**: every report MUST end with a short footer listing which analysis plans were invoked in producing it, e.g. `Plans used: growth-health-diagnosis, roas-decline-diagnosis`. This applies to both single-scenario reports and aggregated (daily / weekly / monthly / suite) reports.

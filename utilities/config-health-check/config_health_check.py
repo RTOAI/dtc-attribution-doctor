@@ -149,7 +149,9 @@ def _expected_fields(ep):
 
 
 def _find_container(data):
-    """返回 (容器键, 列表) —— data 中承载记录列表的键（records/goals…）；无则 (None, None)。"""
+    """返回 (容器键, 列表) —— 支持顶层数组或 data 中的记录列表。"""
+    if isinstance(data, list):
+        return None, data
     if isinstance(data, dict):
         for key in ("records", "goals", "list", "rows"):
             if isinstance(data.get(key), list):
@@ -189,12 +191,14 @@ def _build_request_body(ep, account_map, recent_window):
     return body, None
 
 
-def _post(base_url, path, header_name, key, body, timeout):
-    """发起一次 POST，返回 (status_code, parsed_json_or_None, raw_or_error_text)。"""
+def _request(base_url, path, method, header_name, key, body, timeout):
+    """发起一次 HTTP 请求，返回 (status_code, parsed_json_or_None, raw_or_error_text)。"""
     url = base_url.rstrip("/") + "/" + path.lstrip("/")
-    data = json.dumps(body or {}).encode("utf-8")
-    req = urllib.request.Request(url, data=data, method="POST")
-    req.add_header("Content-Type", "application/json")
+    method = method.upper()
+    data = None if method == "GET" else json.dumps(body or {}).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method=method)
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
     req.add_header(header_name, key)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -227,8 +231,14 @@ def probe_endpoints(doc, key, timeout, recent_window):
     account_map = {}
     conn = next((e for e in endpoints if e.get("id") == "connection_source"), None)
     if conn:
-        _, parsed, _ = _post(
-            base_url, conn["path"], header_name, key, {}, timeout
+        _, parsed, _ = _request(
+            base_url,
+            conn["path"],
+            conn.get("method", "POST"),
+            header_name,
+            key,
+            {},
+            timeout,
         )
         if parsed and parsed.get("code") == 1:
             for rec in ((parsed.get("data") or {}).get("records") or []):
@@ -243,7 +253,15 @@ def probe_endpoints(doc, key, timeout, recent_window):
             checks.append(Check(f"[{ep_id}] 探测", SKIP, skip_reason))
             continue
 
-        code, parsed, raw = _post(base_url, ep["path"], header_name, key, body, timeout)
+        code, parsed, raw = _request(
+            ep.get("base_url", base_url),
+            ep["path"],
+            ep.get("method", "POST"),
+            header_name,
+            key,
+            body,
+            timeout,
+        )
 
         # 传输层
         if code is None:
@@ -260,7 +278,17 @@ def probe_endpoints(doc, key, timeout, recent_window):
             )
             continue
 
-        # 响应封套
+        array_response = ep.get("response_shape") == "array"
+        if array_response:
+            if not isinstance(parsed, list):
+                checks.append(Check(f"[{ep_id}] 响应结构", FAIL, "预期顶层 JSON 数组"))
+                continue
+            parsed = {"code": 1, "message": "", "data": parsed}
+        elif not isinstance(parsed, dict):
+            checks.append(Check(f"[{ep_id}] 响应封套", FAIL, "预期 JSON 对象"))
+            continue
+
+        # 响应封套（顶层数组已在上方标准化，只为复用 schema 流程）
         env_issues = []
         for field in ("code", "message", "data"):
             if field not in parsed:
@@ -278,17 +306,19 @@ def probe_endpoints(doc, key, timeout, recent_window):
             checks.append(
                 Check(f"[{ep_id}] 响应封套", WARN, f"缺字段：{', '.join(env_issues)}")
             )
+        data = parsed.get("data")
 
         # schema 字段校验（access 为「代表性 schema」，偏差记 WARN 而非 FAIL）
         expected = _expected_fields(ep)
-        data = parsed.get("data")
         _, lst = _find_container(data)
         if lst is not None and len(lst) == 0:
             checks.append(
                 Check(
                     f"[{ep_id}] schema",
-                    OK,
-                    "连通正常，区间内无记录（空数据属正常，不据空编造结论）",
+                    WARN if array_response else OK,
+                    "连通正常，但返回空数组"
+                    if array_response
+                    else "连通正常，区间内无记录（空数据属正常，不据空编造结论）",
                 )
             )
             continue

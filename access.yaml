@@ -426,7 +426,7 @@ endpoints:
   - id: setting_models
     summary: Fetch the built-in and custom attribution models available to the store resolved from the ApiKey
     method: GET
-    base_url: https://testing---admin-api-eoyon7vptq-uc.a.run.app/v1.1/agent-ai
+    base_url: https://admin-api-eoyon7vptq-uc.a.run.app/v1.1/agent-ai
     path: /api/setting-models
     response_shape: array                 # Top-level JSON array; no code/message/data envelope
     request_fields: []
